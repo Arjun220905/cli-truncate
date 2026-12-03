@@ -52,7 +52,7 @@ export type Options = {
 	readonly preferTruncationOnSpace?: boolean;
 
 	/**
-	The character to use at the breaking point.
+	The character to use at the breaking point. If it exceeds the column limit, only the part that fits is shown.
 
 	@default '…'
 

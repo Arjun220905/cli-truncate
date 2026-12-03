@@ -132,7 +132,7 @@ cliTruncate('unicorns rainbow dragons', 6, {position: 'middle', preferTruncation
 Type: `string`\
 Default: `…`
 
-The character to use at the breaking point.
+The character to use at the breaking point. If it exceeds the column limit, only the part that fits is shown.
 
 ```js
 import cliTruncate from 'cli-truncate';

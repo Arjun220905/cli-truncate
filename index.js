@@ -87,8 +87,9 @@ export default function cliTruncate(text, columns, options = {}) {
 		return text;
 	}
 
-	if (columns === 1) {
-		return truncationCharacter;
+	const markerWidth = stringWidth(truncationCharacter);
+	if (markerWidth >= columns) {
+		return markerWidth === columns ? truncationCharacter : sliceAnsi(truncationCharacter, 0, columns);
 	}
 
 	// Look for spaces by column, as ANSI escape codes and wide characters would otherwise shift the indexes.

@@ -170,6 +170,19 @@ test('preferTruncationOnSpace keeps trailing spaces the same for plain and style
 	assert.equal(cliTruncate(`${red}${text}${reset}`, 14, {position: 'middle', preferTruncationOnSpace: true}), `${red}unicorn${reset}…${red}some  ${reset}`);
 });
 
+test('fits the truncation character within the available columns', () => {
+	for (const position of ['start', 'middle', 'end']) {
+		const options = {position, truncationCharacter: '...'};
+		assert.equal(cliTruncate('building', 1, options), '.');
+		assert.equal(cliTruncate('building', 2, {...options, preferTruncationOnSpace: true}), '..');
+		assert.equal(cliTruncate('building', 3, {...options, space: true}), '...');
+	}
+
+	assert.equal(cliTruncate('building', 1, {truncationCharacter: '🚀'}), '');
+	assert.equal(cliTruncate('building', 2, {truncationCharacter: '\u{1B}[31m...\u{1B}[39m'}), '\u{1B}[31m..\u{1B}[39m');
+	assert.equal(cliTruncate('building', 1, {truncationCharacter: ''}), 'b');
+});
+
 test('truncationCharacter option', () => {
 	assert.equal(cliTruncate('unicorns', 5, {position: 'end', truncationCharacter: '.'}), 'unic.');
 	assert.equal(cliTruncate('unicorns', 5, {position: 'start', truncationCharacter: '.'}), '.orns');
